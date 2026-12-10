@@ -6,3 +6,4 @@ api-docs/
 index.*
 .eslintrc.js
 commitlint.config.js
+src/release_notes/
