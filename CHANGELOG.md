@@ -1,3 +1,390 @@
+## Release [v13.0.0](https://github.com/sourcefuse/loopback4-soft-delete/compare/v12.0.1..v13.0.0) December 14, 2026
+Welcome to the December 14, 2026 release of loopback4-soft-delete. There are many updates in this version that we hope you will like, the key highlights include:
+
+  - [](https://github.com/sourcefuse/loopback4-soft-delete/issues/) :- [chore(deps)!: compile with typescript 7 and support node 26 ](https://github.com/sourcefuse/loopback4-soft-delete/commit/a1e00028c507d97a4d0a1752b5a773a61b45dcbb) was commited on December 10, 2026 by [Piyush Singh Gaur](mailto:piyush.singh@sourcefuse.com)
+    
+      - ## Description
+      
+      - Fixes #320
+      
+      - This compiles the package with the TypeScript 7 native compiler and adds 
+      
+      - Node.js 26 to the supported engines and the CI matrix. No source files change.
+      
+      - The runtime stays on LoopBack 7. The LoopBack 8 packages still peer on
+      
+      - `@loopback/core` `^7`, so moving now would nest a second LoopBack copy in every
+      
+      - LoopBack 7 app. The LoopBack 8 move comes in a separate release.
+      
+      - BREAKING CHANGE: Yes
+      
+      - Consumers see two changes. `engines` now includes Node.js 26, and the package
+      
+      - is built with TypeScript 7. The published declaration files are byte-identical
+      
+      - to 12.0.1, and the dependencies, peer dependencies and exports are unchanged,
+      
+      - so TypeScript 5.9 consumers compile as before.
+      
+      - What changes:
+      
+      - - Dev tooling moves to `@loopback/build` 13, `@loopback/testlab` 9 and
+      
+      - `@types/node` 22 (from 16).
+      
+      - - `@loopback/eslint-config` 17 is listed explicitly. `.eslintrc.js` extends it,
+      
+      - but it only came in through `@loopback/build` 12 before.
+      
+      - - `lb-tsc` runs on `@typescript/native` 7.0.2. eslint and editors use
+      
+      - `typescript` aliased to `@typescript/typescript6`.
+      
+      - - typescript-eslint moves to `~8.72.2`. From 8.73 it peers on the TypeScript
+      
+      - 7.1 dev builds, which breaks `npm ls`.
+      
+      - - `engines` and the CI matrix add Node.js 26 (`22 || 24 || 26`).
+      
+      - - `src/release_notes/` is added to `.eslintignore`. typescript-eslint 8 reports
+      
+      - a parse error for JavaScript files outside the TypeScript project. The release
+      
+      - workflow (`release.yaml`) runs these scripts with node, so they are not
+      
+      - compiled or published.
+      
+      - ## Known limitation
+      
+      - LoopBack 7 declares `engines: 20 || 22 || 24`, so npm on Node.js 26 prints
+      
+      - EBADENGINE warnings for the `@loopback/*` packages. These are warnings only.
+      
+      - Install, build and tests work, and nothing fails unless
+      
+      - `engine-strict` is set. They go away with LoopBack 8.
+      
+      - ## Type of change
+      
+      - - [x] Breaking change (fix or feature that would cause existing functionality
+      
+      - to not work as expected)
+      
+      - ## How has this been tested?
+      
+      - - `lb-tsc` build and lint are clean with TypeScript 7.0.2.
+      
+      - - `npm test` passes 230 tests on Node.js 22, 24 and 26, the same count as
+      
+      - master.
+      
+      - - `npm ls` is clean. `npm ci` works on npm 10 and npm 11.
+      
+      - - The published declaration files are byte-identical to 12.0.1. Four compiled
+      
+      - `.js` files differ only in how the compiler declares its temporary variables.
+      
+      - - A fresh LoopBack 7 app on Node.js 26 installs this build the same way as
+      
+      - 12.0.1 (no peer warnings, no invalid entries, one `@loopback/core`), a
+      
+      - TypeScript 5.9 consumer compile matches 12.0.1, and a sample app using the
+      
+      - repositories, mixins, component and the `/sequelize` subpath runs the same on
+      
+      - Node.js 24 and 26.
+      
+      - - End to end, in an `sl`-generated notification service
+      
+      - (`@sourceloop/notification-service` 20, `@sourceloop/core` 21) on Node.js 26
+      
+      - and 22, with tokens from a real login through the monorepo auth service. Each
+      
+      - run used 12.0.1 and then this build, with identical results:
+      
+      - - 45 of 45 checks through the service API and Postgres: delete by id and by
+      
+      - filter, deleted rows hidden from find, findById, count and relations, updates
+      
+      - on deleted rows returning 404, rows kept with `deleted` and
+      
+      - `deleted_on` set, and hard delete.
+      
+      - - 126 of 126 direct library checks: the in-memory, transactional and sequelize
+      
+      - repositories on Postgres, and the mixins.
+      
+      -  - The service&#39;s other notification and vault flows behave the same.
+      
+      - ## Checklist
+      
+      - - [x] Performed a self-review of my own code
+      
+      - - [x] npm test passes on your machine
+      
+      - - [ ] New tests added or existing tests modified to cover all changes
+      
+      - - [ ] Code conforms with the style guide
+      
+      - - [ ] API Documentation in code was updated
+      
+      - - [ ] Any dependent changes have been merged and published in downstream 
+      
+      - modules
+      
+  
+  - [](https://github.com/sourcefuse/loopback4-soft-delete/issues/) :- [fix(deps): clear 34 trivy findings in the lockfile ](https://github.com/sourcefuse/loopback4-soft-delete/commit/5c17316f8e30487e86d01c7a44d2ae223771dd6d) was commited on November 20, 2026 by [Piyush Singh Gaur](mailto:piyush.singh@sourcefuse.com)
+    
+      - ## Description
+      
+      - This clears the 34 open Trivy findings in `package-lock.json`. Three are 
+      
+      - critical. The rest are high or medium. The change is a lockfile update plus two
+      
+      - `overrides` lines in `package.json`. No source code changes.
+      
+      - Most packages move within their existing semver ranges, so the dependencies in
+      
+      - `package.json` stay as they are. Two packages need an override, because
+      
+      - something pins them below the fixed version:
+      
+      - - `qs` is overridden to `^6.16.1`. Express 4 and body-parser pin qs to 6.15.x,
+      
+      - so an in-range update can&#39;t reach the fix.
+      
+      - - `minimatch@&gt;=10` is overridden to `^11.0.1`. Only the copies that ask for ^10
+      
+      - move. Copies that ask for ^9 or ^3 keep their versions.
+      
+      - The other packages are updated in range with `npm update
+      
+      - --package-lock-only`. Fixed versions:
+      
+      - | Package | Fixed in |
+      
+      - |---|---|
+      
+      - | fast-uri | 3.1.9 |
+      
+      - | handlebars | 4.7.10 |
+      
+      - | proxy-addr | 2.0.8 |
+      
+      - | js-yaml | 4.3.2 (3.15.2 for the 3.x copies) |
+      
+      - | msgpack5 | 6.1.0 |
+      
+      - | undici | 6.29.1 |
+      
+      - | body-parser | 1.20.9 (2.4.0 for the 2.x copy) |
+      
+      - | brace-expansion | 1.1.22, 2.1.8, 5.0.13 |
+      
+      - | qs | 6.17.1 |
+      
+      - | minimatch | 11.0.9 |
+      
+      - I tried `minimatch@&gt;=7` first. It also moved the root minimatch 9.0.9 that
+      
+      - mocha, typescript-estree and rimraf use. That created new nested copies and
+      
+      - more drift, so I narrowed the override to `&gt;=10`.
+      
+      - ### Not covered
+      
+      - - `uuid` 8.3.2 is still flagged. It comes in through hyperid and
+      
+      - `@loopback/context`, and it wasn&#39;t in the 34 findings this PR targets. I left
+      
+      - it alone. It can be a follow-up if you want it in scope.
+      
+      - - The npm copies bundled under `semantic-release/npm` (brace-expansion 5.0.7,
+      
+      - minimatch 10.2.5, undici 6.27.0) are dev-only, and an override can&#39;t reach
+      
+      - them. They stay as they are.
+      
+      - Fixes #316
+      
+      - ## Type of change
+      
+      - - [x] Bug fix (non-breaking change which fixes an issue)
+      
+      - - [ ] New feature (non-breaking change which adds functionality)
+      
+      - - [ ] Breaking change (fix or feature that would cause existing functionality
+      
+      - to not work as expected)
+      
+      - - [ ] Intermediate change (work in progress)
+      
+      - ## How Has This Been Tested ?
+      
+      - - `npx npm@10 ci --ignore-scripts` installs cleanly. I used npm 10 on purpose,
+      
+      - because npm 11 lockfiles can fail a CI `npm ci`.
+      
+      - - `npm ls --all` reports no invalid dependencies.
+      
+      - - `npm test` passes: clean, build, 230 tests, prettier and eslint all green.
+      
+      - - Trivy scan of `package-lock.json` at medium and above: the 34 findings drop
+      
+      - to 0. The only remaining hit is the unmailed `uuid` 8.3.2 noted above.
+      
+      - No new tests were added, since the change is to the dependency tree and the
+      
+      - existing suite covers the runtime paths.
+      
+      - ## Checklist:
+      
+      - - [x] Performed a self-review of my own code
+      
+      - - [x] npm test passes on your machine
+      
+      - - [ ] New tests added or existing tests modified to cover all changes
+      
+      - - [x] Code conforms with the style guide
+      
+      - - [ ] API Documentation in code was updated (no API change)
+      
+  
+  - [](https://github.com/sourcefuse/loopback4-soft-delete/issues/) :- [fix(ci-cd): bump github actions to node 24 runtimes ](https://github.com/sourcefuse/loopback4-soft-delete/commit/eeb07e3477677b20b57fb311cecc1f4501408313) was commited on August 26, 2026 by [Piyush Singh Gaur](mailto:piyush.singh@sourcefuse.com)
+    
+      - ## Description
+      
+      - The workflows in this repo emit a Node.js 20 deprecation warning on every run:
+      
+      - ``` Node.js 20 is deprecated. The following actions target Node.js 20 but are
+      
+      - being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4
+      
+      - ```
+      
+      - GitHub has removed Node 20 from its runners and force-runs Node 20 actions on
+      
+      - Node 24. Builds still succeed, but the annotation appears on every run and
+      
+      - becomes a hard failure once the compatibility shim is dropped.
+      
+      - This moves every affected first-party action onto a major that declares
+      
+      - `using: node24`, and raises any `node-version` still below 24.
+      
+      - **Action pins**
+      
+      - | File | Was | Now |
+      
+      - | --- | --- | --- |
+      
+      - | `.github/workflows/main.yaml` | `actions/checkout@v4` |
+      
+      - `actions/checkout@v5` |
+      
+      - | `.github/workflows/main.yaml` | `actions/setup-node@v4` |
+      
+      - `actions/setup-node@v5` |
+      
+      - | `.github/workflows/release.yaml` | `actions/checkout@v4` |
+      
+      - `actions/checkout@v5` |
+      
+      - | `.github/workflows/release.yaml` | `actions/setup-node@v4` |
+      
+      - `actions/setup-node@v5` |
+      
+      - | `.github/workflows/stale.yml` | `actions/stale@v1` |
+      
+      - `actions/stale@v11` |
+      
+      - | `.github/workflows/sync-docs.yaml` | `actions/checkout@v4` |
+      
+      - `actions/checkout@v5` |
+      
+      - | `.github/workflows/sync-docs.yaml` | `actions/checkout@v4` |
+      
+      - `actions/checkout@v5` |
+      
+      - | `.github/workflows/trivy.yaml` | `actions/checkout@v4` |
+      
+      - `actions/checkout@v5` |
+      
+      - **Node versions**
+      
+      - | File | Was | Now |
+      
+      - | --- | --- | --- |
+      
+      - | `.github/workflows/release.yaml` | `&#39;22&#39;` | `&#39;24&#39;` |
+      
+      - Each target major was verified to declare `using: node24` by reading its
+      
+      - `action.yml` at the pinned tag.
+      
+      - **Deliberately unchanged**
+      
+      - - Multi-version test matrices that already include Node 24 are left as-is —
+      
+      - collapsing them would drop Node 22 coverage rather than fix a deprecation.
+      
+      - - SHA-pinned third-party actions (e.g.
+      
+      - `aquasecurity/trivy-action@&lt;sha&gt;`) are untouched; SHA pinning is correct 
+      
+      - practice and unrelated to the Node runtime.
+      
+      - Fixes #305
+      
+      - ## Type of change
+      
+      - - [x] Bug fix (non-breaking change which fixes an issue)
+      
+      - ## How Has This Been Tested?
+      
+      - - [x] All changed workflow files validated as parseable YAML
+      
+      - - [x] Each target action major confirmed to declare `using: node24` in its
+      
+      - `action.yml`
+      
+      - - [x] Bumps confirmed drop-in for the inputs actually used (no input renames or
+      
+      - removals across these majors)
+      
+      - - [x] Local pre-commit hook (test + lint) run as part of committing
+      
+      - Scope of this change: 5 file(s) — 5 files changed, 9 insertions(+), 9 
+      
+      - deletions(-). CI configuration only; no application source touched.
+      
+      - The warning can be confirmed gone by running a workflow and checking the run
+      
+      - summary&#39;s **Annotations** section.
+      
+      - ## Checklist:
+      
+      - - [x] Performed a self-review of my own code
+      
+      - - [x] npm test passes on your machine
+      
+      - - [ ] New tests added or existing tests modified to cover all changes — n/a, CI
+      
+      - configuration only, no code paths changed
+      
+      - - [x] Code conforms with the style guide
+      
+      - - [ ] API Documentation in code was updated — n/a
+      
+      - - [x] Any dependent changes have been merged and published in downstream 
+      
+      - modules
+      
+  
+Clink on the above links to understand the changes in detail.
+  ___
+
 ## Release [v12.0.1](https://github.com/sourcefuse/loopback4-soft-delete/compare/v12.0.0..v12.0.1) August 11, 2026
 Welcome to the August 11, 2026 release of loopback4-soft-delete. There are many updates in this version that we hope you will like, the key highlights include:
 
