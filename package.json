@@ -61,9 +61,9 @@
     "!*/__tests__"
   ],
   "peerDependencies": {
-    "@loopback/boot": "^8.0.4",
-    "@loopback/context": "^8.0.3",
-    "@loopback/repository": "^8.0.3",
+    "@loopback/boot": "^9.0.1",
+    "@loopback/context": "^9.0.1",
+    "@loopback/repository": "^9.0.1",
     "@loopback/sequelize": "^0.8.0",
     "loopback-datasource-juggler": "^5.0.9"
   },
@@ -75,10 +75,10 @@
   "devDependencies": {
     "@commitlint/cli": "^20.5.0",
     "@commitlint/config-conventional": "^20.5.0",
-    "@loopback/boot": "^8.0.11",
+    "@loopback/boot": "^9.0.1",
     "@loopback/build": "^13.0.1",
-    "@loopback/context": "^8.0.10",
-    "@loopback/repository": "^8.0.10",
+    "@loopback/context": "^9.0.1",
+    "@loopback/repository": "^9.0.1",
     "@loopback/sequelize": "^0.8.7",
     "@loopback/eslint-config": "^17.0.0",
     "@loopback/testlab": "^9.0.1",
@@ -131,11 +131,16 @@
     },
     "undici": "^6.28.0",
     "qs": "^6.16.1",
-    "minimatch@>=10": "^11.0.1"
+    "minimatch@>=10": "^11.0.1",
+    "@loopback/core@>=7 <9": "$@loopback/core",
+    "@loopback/repository@>=8 <10": "$@loopback/repository",
+    "@loopback/rest@>=15 <17": "$@loopback/rest",
+    "@loopback/boot@>=8 <10": "$@loopback/boot",
+    "@loopback/context@>=8 <10": "$@loopback/context"
   },
   "dependencies": {
-    "@loopback/core": "^7.0.10",
-    "@loopback/rest": "^15.0.11",
+    "@loopback/core": "^8.0.1",
+    "@loopback/rest": "^16.0.1",
     "lodash": "^4.17.23"
   },
   "config": {
