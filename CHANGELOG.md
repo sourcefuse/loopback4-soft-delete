@@ -1,3 +1,132 @@
+## Release [v13.1.0](https://github.com/sourcefuse/loopback4-soft-delete/compare/v13.0.0..v13.1.0) December 28, 2026
+Welcome to the December 28, 2026 release of loopback4-soft-delete. There are many updates in this version that we hope you will like, the key highlights include:
+
+  - [](https://github.com/sourcefuse/loopback4-soft-delete/issues/) :- [feat(deps): accept loopback 8 support ](https://github.com/sourcefuse/loopback4-soft-delete/commit/04fcdd7ad6f2fca254f6f8b51bef062587963de1) was commited on December 28, 2026 by [Shubham Goel](mailto:77316187+shubhamgoel1997@users.noreply.github.com)
+    
+      - Drop the LoopBack 7 ranges and require the LoopBack 8 line, matching the
+      
+      - loopback4-* extensions that already moved as minor releases. No source changes.
+      
+      - - dependencies: @loopback/core ^8.0.1 and @loopback/rest ^16.0.1
+      
+      - - peers: @loopback/boot, @loopback/context and @loopback/repository
+      
+      -  ^9.0.1
+      
+      - - dev dependencies: boot, context and repository move to the
+      
+      -  LoopBack 8 line, so the tests and the lockfile run on LoopBack 8
+      
+      - - root overrides for core, repository, rest, boot and context so the
+      
+      -  package&#39;s own install resolves one copy, because @loopback/sequelize
+      
+      -  0.8.x still peers on @loopback/core ^7 and @loopback/repository ^8
+      
+      - Apps still on LoopBack 7 should stay on 13.0.0. @loopback/sequelize stays at
+      
+      - ^0.8. The built output is unchanged.
+      
+      - [GH-322](https://github.com/sourcefuse/loopback4-soft-delete/issues/322)
+      
+      - ## Description
+      
+      - Moves `loopback4-soft-delete` to the LoopBack 8 line. No source files change.
+      
+      - 13.0.0 pins `@loopback/core` ^7 and `@loopback/rest` ^15 and peers on
+      
+      - `@loopback/boot`, `@loopback/context` and `@loopback/repository` ^8. In a
+      
+      - LoopBack 8 app npm installs a second copy of `@loopback/core` or stops with
+      
+      - `ERESOLVE`.
+      
+      - What changes (`package.json` and `package-lock.json` only):
+      
+      - - dependencies: `@loopback/core` `^8.0.1`, `@loopback/rest` `^16.0.1`
+      
+      - - peers: `@loopback/boot`, `@loopback/context` and
+      
+      - `@loopback/repository` `^9.0.1`
+      
+      - - dev dependencies: `boot`, `context` and `repository` move to the LoopBack 8
+      
+      - line, so the tests run on one LoopBack 8 copy
+      
+      - - root `overrides` for `@loopback/core`, `repository`, `rest`, `boot` and
+      
+      - `context`, so the package&#39;s own install resolves one copy
+      
+      - This matches the `loopback4-*` extensions that moved to LoopBack 8 only as
+      
+      - minor releases.
+      
+      - Known limitation: `@loopback/sequelize` 0.8.x (and 0.9.x) still peers on
+      
+      - `@loopback/core` ^7. A LoopBack 8 app that uses the `/sequelize` subpath still
+      
+      - needs consumer overrides for `@loopback/sequelize` itself. Overrides in this
+      
+      - package don&#39;t apply to consumers.
+      
+      - `@loopback/sequelize` stays at ^0.8.
+      
+      - Fixes #&lt;issue&gt;
+      
+      - ## Type of change
+      
+      - - [ ] Bug fix (non-breaking change which fixes an issue)
+      
+      - - [x] New feature (non-breaking change which adds functionality)
+      
+      - - [ ] Breaking change (fix or feature that would cause existing functionality
+      
+      - to not work as expected)
+      
+      - - [ ] Intermediate change (work in progress)
+      
+      - ## How Has This Been Tested ?
+      
+      - - [x] `npm ci`, `lb-tsc` build, lint and `npm test` (230 tests passing) on
+      
+      - Node.js 22 with npm 10, Node.js 24 with npm 11 and Node.js 26 with npm 11. `npm
+      
+      - ls` is clean.
+      
+      - - [x] The lockfile resolves one copy each of `@loopback/core` 8.0.2,
+      
+      - `repository` 9.0.2, `rest` 16.0.2, `boot` 9.0.2 and `context` 9.0.2.
+      
+      - - [x] The built output (JS, type declarations and source maps, excluding tests)
+      
+      - is byte-identical to a build of master.
+      
+      - - [x] In a fresh LoopBack 7 app, 13.0.0 and this build install the same way:
+      
+      - one `@loopback/core` copy (7.0.15), identical `npm ls`, identical TypeScript
+      
+      - 5.9 compile output, and identical output from a small script using
+      
+      - `SoftCrudRepository` (create, delete by id, find, hard delete).
+      
+      - - Not tested: Postgres, or a generated service end to end.
+      
+      - ## Checklist:
+      
+      - - [x] Performed a self-review of my own code
+      
+      - - [x] npm test passes on your machine
+      
+      - - [ ] New tests added or existing tests modified to cover all changes
+      
+      - - [x] Code conforms with the style guide
+      
+      - - [ ] API Documentation in code was updated
+      
+  
+Clink on the above links to understand the changes in detail.
+  ___
+
 ## Release [v13.0.0](https://github.com/sourcefuse/loopback4-soft-delete/compare/v12.0.1..v13.0.0) December 14, 2026
 Welcome to the December 14, 2026 release of loopback4-soft-delete. There are many updates in this version that we hope you will like, the key highlights include:
 
